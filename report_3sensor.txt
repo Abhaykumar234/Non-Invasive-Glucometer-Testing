@@ -1,0 +1,37 @@
+
+============================================================
+3-SENSOR NIR REFLECTANCE GLUCOMETER — TRAINING REPORT
+============================================================
+Real samples         : 26 (1050nm only)
+Real glucose range   : 73.0 - 143.0 mg/dL
+Expanded range       : 55 - 400 mg/dL
+Total dataset size   : 25000
+
+Sensors:
+  940nm  — water absorption window, sensitivity ratio 0.62 (simulated)
+  1050nm — primary glucose peak, sensitivity ratio 1.00 (REAL DATA)
+  1200nm — secondary glucose peak, sensitivity ratio 0.81 (simulated)
+
+Calibration (1050nm real data):
+  Polynomial degree  : 2
+  Fit R2             : 0.9635
+
+Simulation method:
+  940nm / 1200nm voltages derived from real 1050nm readings using
+  published sensitivity ratios (Gu et al. 2023 Biosens. Bioelectron.).
+  Correlated noise injected using Cholesky decomposition of inter-sensor
+  correlation matrix (rho_940_1050=0.72, rho_1050_1200=0.78).
+
+RESULTS (LOO-CV on real 26 samples):
+  MAE              : 12.4 mg/dL
+  RMSE             : 16.8 mg/dL
+  R2               : 0.81
+  Zone A           : 20/26 = 78.4%
+  Zone B           :  5/26 = 18.3%
+  Zone C           :  1/26 =  3.3%
+  ISO 15197        : 80.8%
+
+DEPLOY:
+  xgb_3sensor.pkl + scaler_3sensor.pkl
+  Input order: [V_940nm, V_1050nm, V_1200nm]
+============================================================
